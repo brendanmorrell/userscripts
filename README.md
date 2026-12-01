@@ -14,7 +14,7 @@ Small browser scripts that remove busywork from reviewing pull requests on GitHu
 
 Open a PR with 40 changed files, 22 of them `.test.ts`, and the diff you care about is buried. GitHub has a per-file **Viewed** checkbox that collapses a file, but you have to click all 22 by hand, on every PR.
 
-This script does it for you. Turn it on once and every PR you open from then on has its test files already collapsed — `__tests__/` directories, `*.test.*`, `*.spec.*`, .NET `*.Tests/` projects, `*_test.go`, `test_*.py`, Storybook `*.stories.*` / `*.story.*` files, anything named for a spec (`specs/`, `GRAFANA_SPEC.md`, `feature-spec.md`), Claude `.claude/LEARNINGS.md` notes, and the rest of the conventions listed [below](#what-counts-as-a-test-file). Your scroll position doesn't move while it works, and nothing is hidden: a collapsed file is still one click away, and it's marked viewed on GitHub's side, exactly as if you'd clicked it yourself.
+This script does it for you. Turn it on once and every PR you open from then on has its test files already collapsed — `__tests__/` directories, `*.test.*`, `*.spec.*`, .NET `*.Tests/` projects, `*_test.go`, `test_*.py`, Storybook `*.stories.*` / `*.story.*` files, anything under a `spec/`/`specs/` folder or with a `.spec.` infix on any extension, Claude `.claude/LEARNINGS.md` notes, and the rest of the conventions listed [below](#what-counts-as-a-test-file). Your scroll position doesn't move while it works, and nothing is hidden: a collapsed file is still one click away, and it's marked viewed on GitHub's side, exactly as if you'd clicked it yourself.
 
 **[▶ Click here to install](https://raw.githubusercontent.com/brendanmorrell/userscripts/main/mark-test-files-viewed.user.js)** — but do the two setup steps below first, or that link will just show you a wall of code.
 
@@ -123,16 +123,16 @@ The path is split on `/`. If **any directory** in it looks like a test directory
 | JUnit / Failsafe integration | `BookingFlowIT.java` |
 | Artifacts | `Button.test.tsx.snap`, `checkout.feature` |
 | Runner setup | `jest.setup.js`, `vitest.setup.tsx`, `setupTests.ts`, `test-setup.ts` |
-| Anything named for a spec (any extension) | `GRAFANA_SPEC.md`, `feature-spec.md`, `api.spec.yaml`, `spec-matcher.ts`, `OpenApiSpec.ts`, `specification.md` |
+| `.spec.` on any extension | `login.spec.md`, `api.spec.yaml`, `Button.spec.tsx.snap` |
 | Claude learnings | `.claude/LEARNINGS.md`, `claude-learnings.md` |
 
-Every filename rule is anchored to a source-code extension allowlist, and CamelCase `Tests`/`Spec` is matched **case-sensitively** on compiled-language extensions only. That's what keeps `Latest.cs`, `Greatest.java`, `Manifest.kt`, `IntakeFormTemplateStorage.cs`, and `hasSpecialChar.ts` out of the sweep. The spec rule needs "spec" as its own word (delimited, or CamelCase `Spec` not followed by a lowercase letter), so `EntityInspector.cs`, `SpecialtyPicker.tsx` and `respect` stay visible.
+Every filename rule is anchored to a source-code extension allowlist, and CamelCase `Tests`/`Spec` is matched **case-sensitively** on compiled-language extensions only. That's what keeps `Latest.cs`, `Greatest.java`, `Manifest.kt`, `IntakeFormTemplateStorage.cs`, and `hasSpecialChar.ts` out of the sweep.
 
 **Deliberately not matched:**
 
 - **Runner config** — `vitest.config.ts`, `jest.config.js`, `playwright.config.ts`, `test.runsettings`. Changing what runs deserves your eyes; changing a setup file mostly doesn't.
 - **`.sql`, `.json`, `.yml`, `.tf`** — a migration named `..._create_regression_tests.sql`, `appsettings.Autotest.json`, and CI workflow files are all real changes you need to read.
-- **Product code that says "test"** — `test-plans/generate/page.tsx`, `CrashTestButtons.tsx`. (Since v1.5, product code *named* for a spec — `spec-matcher.ts`, `fetchSpec.ts`, `CardSpec.ts` — is collapsed too; that's the trade for "anything with spec in the name".)
+- **Product code that says "test"** — `test-plans/generate/page.tsx`, `CrashTestButtons.tsx`, `spec-matcher.ts`, `fetchSpec.ts`, `CardSpec.ts` (the spec rule needs a `.spec.` infix or a spec folder, not just the word).
 
 Validated against 12,163 tracked file paths across 16 QuickMD repos: 1,043 matched, zero false positives.
 

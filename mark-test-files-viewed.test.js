@@ -97,19 +97,14 @@ const SHOULD_MATCH = [
   'src/components/Legacy.story.tsx', // older singular convention
   'SRC/COMPONENTS/BUTTON.STORIES.TSX', // case-insensitive
 
-  // --- specs of any kind: written specs, design docs, spec-named code --------
-  // v1.5 widened this on request: "anything with spec in the name".
+  // --- specs (v1.5): anything in a spec folder, any `.spec.` file ------------
   'api-runbooks/specs/signup.md',
   'infrastructure/specs/GRAFANA_SPEC.md',
   'docs/superpowers/specs/2026-08-10-async-backwards-flow-design.md',
   'docs/spec/overview.md',
-  'docs/feature-spec.md',
-  'docs/SPEC.md',
   'docs/api.spec.yaml',
-  'api-runbooks/src/import/spec-matcher.ts',
-  'docs/specification.md',
-  'src/api/OpenApiSpec.ts',
-  'src/api/SpecHelpers.ts',
+  'docs/login.spec.md',
+  'src/Button.spec.tsx.snap',
 
   // --- Claude learnings files ------------------------------------------------
   '.claude/LEARNINGS.md',
@@ -160,6 +155,10 @@ const SHOULD_NOT_MATCH = [
   'src/features/devTools/components/ChartStateTester.tsx',
   'src/Components/DevTools/components/CrashTestButtons.tsx',
   'src/web/app/test-plans/generate/page.tsx', // release-helper's test-plan feature
+  'api-runbooks/src/import/spec-matcher.ts', // "spec" as a word is not enough: needs `.spec.`
+  'api-runbooks/src/collections/fetchSpec.ts',
+  'src/components/data-display/Card/CardSpec.ts',
+  'docs/feature-spec.md',
 
   // --- environment config for the deployed "Autotest" environment ------------
   'Configurations/appsettings.Autotest.json',

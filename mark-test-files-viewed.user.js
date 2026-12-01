@@ -132,13 +132,11 @@
     new RegExp(`^(?:jest|vitest|karma|mocha|ava|playwright|cypress)\\.setup\\.${CODE_EXT}$`, 'i'),
     new RegExp(`^(?:setup-?tests?|tests?-?setup)\\.${CODE_EXT}$`, 'i'),
 
-    // Anything named for a spec, any extension (v1.5): GRAFANA_SPEC.md,
-    // feature-spec.md, api.spec.yaml, spec-matcher.ts, specification.md. "spec"
-    // must stand as its own word — between delimiters, or CamelCase-capitalized
-    // and not followed by a lowercase letter — so inSPECtor, hasSpecialChar,
-    // SpecialtyPicker and respect stay visible.
-    /(?:^|[^a-z])spec(?:s|ifications?)?(?:[^a-z]|$)/i,
-    /Spec(?:s|ifications?)?(?![a-z])/,
+    // A `.spec.` infix on any extension (v1.5): login.spec.md, api.spec.yaml,
+    // Button.spec.tsx.snap. The dotted infix is the signal; a bare word "spec"
+    // is not — backend's spec-matcher.ts / fetchSpec.ts and design-system's
+    // CardSpec.ts are production code.
+    /\.specs?\./i,
 
     // Claude learnings notes: .claude/LEARNINGS.md, claude-learnings.md.
     // Plural and delimited only — learning-path.md and MachineLearningModel.ts

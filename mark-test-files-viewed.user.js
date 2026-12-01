@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Mark Test Files Viewed on GitHub PRs
 // @namespace    https://github.com/brendanmorrell/userscripts
-// @version      1.4.0
-// @description  One button that collapses every test file (and Storybook stories file) in a GitHub diff without moving your scroll position. On a PR's "Files changed" tab it marks each one Viewed; on compare and commit pages — which have no Viewed checkbox — it collapses them client-side instead. On those classic diffs it also warms up the whole page first, so every test file is collapsed up front and you never have to scroll a file into view to trigger it. Knows the test conventions of JS/TS, .NET, Java, Go, Python, Ruby, Swift and Dart. Toggle it on and it keeps doing it on every diff you open.
+// @version      1.5.0
+// @description  One button that collapses every test file — plus Storybook stories, anything named for a spec (written specs too), and Claude LEARNINGS.md notes — in a GitHub diff without moving your scroll position. On a PR's "Files changed" tab it marks each one Viewed; on compare and commit pages — which have no Viewed checkbox — it collapses them client-side instead. On those classic diffs it also warms up the whole page first, so every test file is collapsed up front and you never have to scroll a file into view to trigger it. Knows the test conventions of JS/TS, .NET, Java, Go, Python, Ruby, Swift and Dart. Toggle it on and it keeps doing it on every diff you open.
 // @author       brendanmorrell
 // @match        https://github.com/*/*/pull/*
 // @match        https://github.com/*/*/compare/*
@@ -56,10 +56,14 @@
     // Dunder convention: __tests__, __mocks__, __snapshots__, __fixtures__.
     /^__(?:tests?|mocks?|snapshots?|fixtures?|stubs?)__$/i,
 
-    // Whole-segment names. `spec`/`specs` is deliberately NOT here: in these
-    // repos it means written specifications — backend/api-runbooks/specs/,
-    // infrastructure/specs/GRAFANA_SPEC.md — not RSpec.
+    // Whole-segment names.
     /^(?:tests?|testing|e2e|cypress|playwright|mocks?|fixtures?|stubs?|test-?data)$/i,
+
+    // Specs of any kind (v1.5): RSpec's spec/, and the written specifications
+    // and design docs in api-runbooks/specs/ and docs/superpowers/specs/ —
+    // reviewed as prose elsewhere, not line-by-line in the diff. Also folders of
+    // Claude learnings notes (.claude/learnings/).
+    /^(?:specs?|specifications?|learnings)$/i,
 
     // A test token at the END of a delimited segment — the .NET project naming
     // this script kept missing (Pwrdby.QuickMD.Database.Tests), plus e2e-tests/,
@@ -127,6 +131,19 @@
     // visible on purpose: it changes what runs, which deserves a look.
     new RegExp(`^(?:jest|vitest|karma|mocha|ava|playwright|cypress)\\.setup\\.${CODE_EXT}$`, 'i'),
     new RegExp(`^(?:setup-?tests?|tests?-?setup)\\.${CODE_EXT}$`, 'i'),
+
+    // Anything named for a spec, any extension (v1.5): GRAFANA_SPEC.md,
+    // feature-spec.md, api.spec.yaml, spec-matcher.ts, specification.md. "spec"
+    // must stand as its own word — between delimiters, or CamelCase-capitalized
+    // and not followed by a lowercase letter — so inSPECtor, hasSpecialChar,
+    // SpecialtyPicker and respect stay visible.
+    /(?:^|[^a-z])spec(?:s|ifications?)?(?:[^a-z]|$)/i,
+    /Spec(?:s|ifications?)?(?![a-z])/,
+
+    // Claude learnings notes: .claude/LEARNINGS.md, claude-learnings.md.
+    // Plural and delimited only — learning-path.md and MachineLearningModel.ts
+    // are real content.
+    /(?:^|[^a-z])learnings(?:[^a-z]|$)/i,
   ];
 
   const isTestFile = (rawPath) => {

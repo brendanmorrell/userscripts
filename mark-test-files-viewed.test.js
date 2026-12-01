@@ -96,6 +96,26 @@ const SHOULD_MATCH = [
   'src/components/Button.stories.mdx', // MDX docs are stories too
   'src/components/Legacy.story.tsx', // older singular convention
   'SRC/COMPONENTS/BUTTON.STORIES.TSX', // case-insensitive
+
+  // --- specs of any kind: written specs, design docs, spec-named code --------
+  // v1.5 widened this on request: "anything with spec in the name".
+  'api-runbooks/specs/signup.md',
+  'infrastructure/specs/GRAFANA_SPEC.md',
+  'docs/superpowers/specs/2026-08-10-async-backwards-flow-design.md',
+  'docs/spec/overview.md',
+  'docs/feature-spec.md',
+  'docs/SPEC.md',
+  'docs/api.spec.yaml',
+  'api-runbooks/src/import/spec-matcher.ts',
+  'docs/specification.md',
+  'src/api/OpenApiSpec.ts',
+  'src/api/SpecHelpers.ts',
+
+  // --- Claude learnings files ------------------------------------------------
+  '.claude/LEARNINGS.md',
+  'patient-web/.claude/LEARNINGS.md',
+  'docs/claude-learnings.md',
+  '.claude/learnings/2026-11-30-router.md',
 ];
 
 const SHOULD_NOT_MATCH = [
@@ -118,6 +138,10 @@ const SHOULD_NOT_MATCH = [
   'Libraries/Domain/Pwrdby.QuickMD.Database/Implementations/DatabaseContext/EntityInspector.cs', // "inSPECtor"
   'src/features/devTools/components/DashboardStateInspector.tsx',
   'src/utils/hasSpecialChar.ts',
+  'src/features/specialty/SpecialtyPicker.tsx', // "spec" inside "specialty"
+  'src/utils/respectReducedMotion.ts',
+  'src/ml/MachineLearningModel.ts', // "learning" only as a delimited word, never CamelCase
+  'docs/learning-path.md', // singular "learning" is not the learnings file
   'Libraries/Patients/.../Prescriptions/Models/PrescriptionLatestOrderPatientDataModel.cs',
   // Hypothetical, but they are the exact trap the CamelCase rules are case-sensitive
   // for: a case-insensitive `Tests?\.cs$` swallows every one of these.
@@ -136,7 +160,6 @@ const SHOULD_NOT_MATCH = [
   'src/features/devTools/components/ChartStateTester.tsx',
   'src/Components/DevTools/components/CrashTestButtons.tsx',
   'src/web/app/test-plans/generate/page.tsx', // release-helper's test-plan feature
-  'api-runbooks/src/import/spec-matcher.ts',
 
   // --- environment config for the deployed "Autotest" environment ------------
   'Configurations/appsettings.Autotest.json',
@@ -155,10 +178,7 @@ const SHOULD_NOT_MATCH = [
   'playwright.config.ts',
   'jest.config.js',
 
-  // --- written specs and docs, not RSpec ------------------------------------
-  'api-runbooks/specs/signup.md',
-  'infrastructure/specs/GRAFANA_SPEC.md',
-  'docs/superpowers/specs/2026-08-10-async-backwards-flow-design.md',
+  // --- docs that only mention tests -----------------------------------------
   'docs/TEST-PLAN.md',
   '.claude/skills/fe-pw-test-write/SKILL.md',
   '.claude/skills/fe-pw-test-write/references/data-testid-guide.md',
